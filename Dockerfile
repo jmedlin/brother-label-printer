@@ -4,9 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-# fonts for the labels, snmpget for reading which roll is loaded
+# fonts for the labels, snmpget for reading which roll is loaded, curl for platform health checks (Coolify)
 RUN apt-get update \
- && apt-get install -y --no-install-recommends fonts-dejavu-core fonts-dejavu-extra snmp \
+ && apt-get install -y --no-install-recommends fonts-dejavu-core fonts-dejavu-extra snmp curl \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
