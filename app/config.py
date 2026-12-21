@@ -38,6 +38,8 @@ SNMP_COMMUNITY = os.getenv("SNMP_COMMUNITY", "public")
 MAX_LENGTH_MM = _float("MAX_LENGTH_MM", 31.0)   # default max physical label length, feed margins included
 MIN_LENGTH_MM = _float("MIN_LENGTH_MM", 15.0)   # shortest label when "trim to text" is used
 LENGTH_TRIM_MM = _float("LENGTH_TRIM_MM", 0.0)  # calibration: + if labels come out longer than set, - if shorter
+# calibration: shift the print across the tape. + moves it toward the top of the text, - toward the bottom
+ACROSS_OFFSET_MM = _float("ACROSS_OFFSET_MM", 0.0)
 
 # Hardware choices
 DEFAULT_SIZES = ["M1.6", "M2", "M2.5", "M3", "M4", "M5", "M6", "M8", "M10", "M12"]

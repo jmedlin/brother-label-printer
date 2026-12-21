@@ -129,13 +129,23 @@ def send(img: Image.Image, lab, copies: int = 1) -> None:
     from brother_ql.conversion import convert
     from brother_ql.raster import BrotherQLRaster
 
+    from brother_ql.devicedependent import label_type_specs
+
     qlr = BrotherQLRaster(config.PRINTER_MODEL)
     qlr.exception_on_warning = True
-    data = convert(
-        qlr=qlr, images=[img.convert("RGB")] * max(1, copies), label=lab.identifier, rotate="0",
-        threshold=50.0, dither=False, compress=True, red=False, dpi_600=False, hq=True, cut=True,
-    )
     with _print_lock:
+        # brother_ql places the image a fixed distance from the print head's edge; some
+        # printer/tape combinations land off-center, so allow a calibrated shift across the tape
+        spec = label_type_specs[lab.identifier]
+        base_margin = spec["right_margin_dots"]
+        spec["right_margin_dots"] = max(0, base_margin + int(round(config.ACROSS_OFFSET_MM * 300 / 25.4)))
+        try:
+            data = convert(
+                qlr=qlr, images=[img.convert("RGB")] * max(1, copies), label=lab.identifier, rotate="0",
+                threshold=50.0, dither=False, compress=True, red=False, dpi_600=False, hq=True, cut=True,
+            )
+        finally:
+            spec["right_margin_dots"] = base_margin
         res, last = None, None
         for attempt in range(2):  # the printer can refuse the first connection while it wakes up
             try:

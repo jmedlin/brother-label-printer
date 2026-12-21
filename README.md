@@ -67,6 +67,7 @@ All settings are environment variables (see `.env.example`):
 | `MAX_LENGTH_MM` | `31` | Default max label length, feed margins included |
 | `MIN_LENGTH_MM` | `15` | Shortest label when "Trim to text" is on |
 | `LENGTH_TRIM_MM` | `0` | Length calibration (see below) |
+| `ACROSS_OFFSET_MM` | `0` | Shift across the tape (see below) |
 | `CHECK_MEDIA` | `true` | Check the loaded roll over SNMP before printing |
 | `SNMP_COMMUNITY` | `public` | SNMP read community |
 | `SIZES` | M1.6 … M12 | Comma-separated size buttons |
@@ -77,6 +78,12 @@ All settings are environment variables (see `.env.example`):
 On continuous tape the printer feeds about 3 mm before and after the printed area, and the app
 counts both in the max length. If your labels come out a little long or short, print one at
 31 mm, measure it, and set `LENGTH_TRIM_MM` to the difference (measured − 31).
+
+### Centering across the tape
+
+brother_ql positions narrow tape a fixed distance from the edge of the print head, and on some
+printers the text lands off-center (on a QL-820NWB with 12 mm tape it sat about 1.8 mm low).
+Set `ACROSS_OFFSET_MM` to move it: positive moves the text toward its top edge, negative toward its bottom.
 
 ## Development
 
