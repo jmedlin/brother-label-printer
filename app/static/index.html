@@ -36,19 +36,15 @@
 
     <!-- ============================ Hardware mode ============================ -->
     <div id="mode-hw" class="mode">
-      <section class="card quick">
-        <div class="row">
-          <label class="lenbox" for="length">
-            <span class="lbl">Length</span>
-            <input id="length" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off"
-                   autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="20" maxlength="6">
-            <span class="unit">mm</span>
-          </label>
-          <button class="primary print-btn" type="button">Print</button>
-        </div>
-        <input id="extra" class="text" type="text" autocomplete="off" maxlength="24" autocapitalize="characters"
-               placeholder="Extra text (optional): SS, BLK, DIN 912…">
-      </section>
+      <div class="quick">
+        <label class="lenbox" for="length">
+          <span class="lbl">Length</span>
+          <input id="length" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off"
+                 autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="20" maxlength="6">
+          <span class="unit">mm</span>
+        </label>
+        <button class="primary print-btn" type="button">Print</button>
+      </div>
 
       <section class="card">
         <h2>Size</h2>
@@ -60,6 +56,9 @@
       <details class="card settings">
         <summary>Label settings</summary>
         <div class="grid">
+          <label class="wide">Extra text after the type
+            <input id="extra" type="text" autocomplete="off" maxlength="24" autocapitalize="characters" placeholder="e.g. SS, BLK, DIN 912">
+          </label>
           <label>Max label length
             <span class="suffix"><input id="max_length_mm" type="text" inputmode="decimal" maxlength="5"><em>mm</em></span>
           </label>
@@ -68,15 +67,15 @@
           </label>
           <label>Label length
             <select id="length_mode">
-              <option value="fixed">Always max length</option>
+              <option value="fixed">Always max</option>
               <option value="trim">Trim to text</option>
             </select>
           </label>
           <label>Layout
             <select id="layout">
-              <option value="auto">Auto (biggest text)</option>
-              <option value="one">One line</option>
-              <option value="two">Two lines</option>
+              <option value="auto">Auto</option>
+              <option value="one">1 line</option>
+              <option value="two">2 lines</option>
             </select>
           </label>
           <label>Max text height

@@ -13,7 +13,7 @@ number pad, tap Print.
 ## Features
 
 **Hardware mode** – labels for fastener bins on 12 mm continuous tape
-- Size buttons (M1.6 … M12, or type any size) and type buttons (SHCS, BHCS, FHCS, SSS, NUT, NYLOC, WASHER, …)
+- Size buttons (M1.6 … M12, or type any size) and type buttons (SHCS, BHCS, FHCS, INSERT, NUT, NYLOC, SQ NUT, T-NUT, WASHER)
 - Length field opens the numeric keypad on iPhone/Android. After each print the field clears and the
   keypad stays up, so you can do a whole organizer quickly: `20` → Print → `25` → Print …
 - Max label length (default 31 mm, which fits Stanley organizer bins), feed margins included

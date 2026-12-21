@@ -10,7 +10,7 @@ assert cfg["sizes"] and cfg["types"], cfg
 
 for body in [
     {"size": "M3", "type": "SHCS", "length": "20"},
-    {"size": "M10", "type": "HHCS", "length": "100", "extra": "SS"},
+    {"size": "M10", "type": "BHCS", "length": "100", "extra": "SS"},
     {"size": "M4", "type": "NYLOC", "layout": "two"},
     {"size": "M5", "type": "BHCS", "length": "12", "length_mode": "trim"},
 ]:

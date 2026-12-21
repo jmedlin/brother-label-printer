@@ -213,9 +213,7 @@
     for (const t of cfg.types) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.dataset.v = t.code; b.title = t.name;
-      const code = document.createElement("span"); code.textContent = t.code;
-      const name = document.createElement("small"); name.textContent = t.name;
-      b.append(code, name);
+      b.textContent = t.code;
       b.onclick = () => { hw.type = t.code; syncHw(); saveHw(); schedulePreview(0); };
       types.appendChild(b);
     }
@@ -291,7 +289,7 @@
   function buildLabelSelect() {
     const sel = $("ff_label");
     sel.replaceChildren();
-    const auto = media && media.id ? `Loaded roll (${media.name})` : `Loaded roll (unknown — ${cfg.default_label.name})`;
+    const auto = media && media.id ? `Loaded: ${media.name}` : `Loaded roll (${cfg.default_label.name})`;
     sel.add(new Option(auto, "auto"));
     const groups = { "die-cut": "Die-cut", continuous: "Continuous", round: "Round" };
     for (const [form, title] of Object.entries(groups)) {
