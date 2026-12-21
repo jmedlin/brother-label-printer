@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#14161a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Labels">
+  <meta name="format-detection" content="telephone=no">
+  <title>Brother Label Printer</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-mode="hw" type="button">Hardware</button>
+      <button class="tab" role="tab" data-mode="free" type="button">Freeform</button>
+    </div>
+    <button id="status" class="pill" type="button" title="Printer status — tap to refresh"><i></i><span>Checking…</span></button>
+  </header>
+
+  <main>
+    <section class="preview-card" aria-label="Label preview">
+      <div class="tape-wrap"><img id="preview" alt="Label preview"></div>
+      <div class="meta">
+        <span id="meta-text">&nbsp;</span>
+        <span id="meta-len"></span>
+      </div>
+      <div id="warn" class="warn" hidden></div>
+    </section>
+
+    <!-- ============================ Hardware mode ============================ -->
+    <div id="mode-hw" class="mode">
+      <section class="card quick">
+        <div class="row">
+          <label class="lenbox" for="length">
+            <span class="lbl">Length</span>
+            <input id="length" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off"
+                   autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="20" maxlength="6">
+            <span class="unit">mm</span>
+          </label>
+          <button class="primary print-btn" type="button">Print</button>
+        </div>
+        <input id="extra" class="text" type="text" autocomplete="off" maxlength="24" autocapitalize="characters"
+               placeholder="Extra text (optional): SS, BLK, DIN 912…">
+      </section>
+
+      <section class="card">
+        <h2>Size</h2>
+        <div id="sizes" class="chips"></div>
+        <h2>Type</h2>
+        <div id="types" class="chips types"></div>
+      </section>
+
+      <details class="card settings">
+        <summary>Label settings</summary>
+        <div class="grid">
+          <label>Max label length
+            <span class="suffix"><input id="max_length_mm" type="text" inputmode="decimal" maxlength="5"><em>mm</em></span>
+          </label>
+          <label>Copies
+            <input id="copies" type="text" inputmode="numeric" maxlength="2">
+          </label>
+          <label>Label length
+            <select id="length_mode">
+              <option value="fixed">Always max length</option>
+              <option value="trim">Trim to text</option>
+            </select>
+          </label>
+          <label>Layout
+            <select id="layout">
+              <option value="auto">Auto (biggest text)</option>
+              <option value="one">One line</option>
+              <option value="two">Two lines</option>
+            </select>
+          </label>
+          <label>Max text height
+            <span class="suffix"><input id="max_text_mm" type="text" inputmode="decimal" maxlength="4" placeholder="auto"><em>mm</em></span>
+          </label>
+          <label>Separator
+            <select id="separator">
+              <option value="x">M3x20</option>
+              <option value="×">M3×20</option>
+              <option value=" x ">M3 x 20</option>
+              <option value="-">M3-20</option>
+              <option value=" ">M3 20</option>
+            </select>
+          </label>
+          <label class="wide">Custom text (replaces everything; new line = second line)
+            <textarea id="custom" rows="2" maxlength="80" placeholder="e.g. 2020 T-NUT"></textarea>
+          </label>
+        </div>
+        <p class="hint">Max text height keeps text the same size across bins. Leave it blank to fill the label.</p>
+      </details>
+
+      <section class="card" id="recent-card" hidden>
+        <h2>Recent <button id="clear-recent" class="link" type="button">clear</button></h2>
+        <ul id="recent"></ul>
+      </section>
+    </div>
+
+    <!-- ============================ Freeform mode ============================ -->
+    <div id="mode-free" class="mode" hidden>
+      <section class="card">
+        <div id="lines"></div>
+        <div class="row gap">
+          <button id="add-line" class="ghost" type="button">+ Add line</button>
+          <button class="primary print-btn" type="button">Print</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="grid">
+          <label class="wide">Label
+            <select id="ff_label"></select>
+          </label>
+          <label>Align
+            <span class="seg" id="ff_align">
+              <button type="button" data-v="left" aria-label="Align left">⟸</button>
+              <button type="button" data-v="center" aria-label="Center">≡</button>
+              <button type="button" data-v="right" aria-label="Align right">⟹</button>
+            </span>
+          </label>
+          <label>Copies
+            <input id="ff_copies" type="text" inputmode="numeric" maxlength="2">
+          </label>
+          <label class="check"><input id="ff_border" type="checkbox"> Border</label>
+          <label class="check"><input id="ff_wrap" type="checkbox"> Wrap long lines</label>
+          <label id="ff_length_wrap">Length
+            <span class="suffix"><input id="ff_length" type="text" inputmode="decimal" maxlength="5" placeholder="auto"><em>mm</em></span>
+          </label>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

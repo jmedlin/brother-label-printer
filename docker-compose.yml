@@ -1,0 +1,19 @@
+services:
+  labels:
+    image: ghcr.io/jmedlin/brother-label-printer:latest
+    # To build from source instead of pulling the published image, uncomment:
+    # build: .
+    restart: unless-stopped
+    environment:
+      PRINTER_HOST: ${PRINTER_HOST:?Set PRINTER_HOST to your printer's IP address}
+      PRINTER_PORT: ${PRINTER_PORT:-9100}
+      PRINTER_MODEL: ${PRINTER_MODEL:-QL-820NWB}
+      LABEL_ID: ${LABEL_ID:-12}
+      MAX_LENGTH_MM: ${MAX_LENGTH_MM:-31}
+      MIN_LENGTH_MM: ${MIN_LENGTH_MM:-15}
+      LENGTH_TRIM_MM: ${LENGTH_TRIM_MM:-0}
+      CHECK_MEDIA: ${CHECK_MEDIA:-true}
+      SNMP_COMMUNITY: ${SNMP_COMMUNITY:-public}
+      SIZES: ${SIZES:-}
+    ports:
+      - "${PORT:-8000}:8000"
